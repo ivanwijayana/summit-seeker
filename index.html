@@ -1,0 +1,549 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SummitSeeker | Jelajahi Atap Dunia</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Plus+Jakarta+Sans:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'summit-dark': '#0F0F0F',
+                        'summit-orange': '#FF6B35',
+                        'summit-gray': '#1E1E1E',
+                        'summit-accent': '#FFD000',
+                    },
+                    fontFamily: {
+                        sans: ['Plus Jakarta Sans', 'sans-serif'],
+                        heading: ['Bebas Neue', 'cursive'],
+                    },
+                }
+            }
+        }
+    </script>
+    <style>
+        html {
+           scroll-behavior: smooth;
+             scroll-padding-top: 80px; /* Supaya pas meluncur, judul section gak ketutup navbar */
+        }
+
+        [x-cloak] { display: none !important; }
+        .hero-gradient { background: linear-gradient(to bottom, rgba(15,15,15,0.2), #0F0F0F); }
+        .mountain-bg { 
+            background-image: url('https://images.unsplash.com/photo-1506905925346-21bda4d32df4?auto=format&fit=crop&q=80&w=1920');
+            background-size: cover;
+            background-position: center;
+        }
+        /* Fix huruf terpotong: Tambahkan padding sedikit di sisi kanan h1 */
+        .fix-italic { padding-right: 20px; }
+        .text-stroke { -webkit-text-stroke: 1px rgba(255,255,255,0.3); color: transparent; }
+    </style>
+</head>
+<body class="bg-summit-dark text-white font-sans antialiased">
+
+<nav x-data="{ mobileMenu: false, scrolled: false }" 
+     @scroll.window="scrolled = (window.pageYOffset > 50)"
+     :class="scrolled ? 'bg-summit-dark/95 border-b border-white/10 py-4' : 'bg-transparent py-8'"
+     class="fixed w-full z-50 transition-all duration-500 px-6 md:px-16 flex justify-between items-center">
+    
+    <div class="flex items-center gap-2 group cursor-pointer flex-shrink-0">
+        <div class="bg-summit-orange p-1.5 rounded-lg group-hover:rotate-12 transition-transform shadow-lg shadow-summit-orange/20">
+            <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6"></path>
+            </svg>
+        </div>
+        <span class="font-heading text-3xl tracking-tighter uppercase italic text-white">Summit<span class="text-summit-orange">Seeker</span></span>
+    </div>
+
+    <div class="hidden lg:flex gap-10 font-heading text-xl tracking-[0.2em] text-gray-400 ml-auto mr-12">
+        <a href="#status" class="hover:text-summit-orange transition-colors">Status</a>
+        <a href="#destinasi" class="hover:text-summit-orange transition-colors">Destinasi</a>
+        <a href="#" class="hover:text-summit-orange transition-colors">Persiapan</a>
+        <a href="#komunitas" class="hover:text-summit-orange transition-colors">Komunitas</a>
+    </div>
+
+    <div class="hidden md:flex items-center gap-4 bg-white/5 border border-white/10 px-5 py-2 rounded-2xl backdrop-blur-md flex-shrink-0">
+        <div class="flex flex-col items-start leading-none">
+            <span class="text-[10px] font-black text-summit-orange uppercase tracking-tighter">Indonesia</span>
+            <span class="text-[12px] font-bold mt-1 uppercase text-white" id="real-time-clock">00:00:00</span>
+        </div>
+        <div class="w-px h-6 bg-white/20"></div>
+        <div class="flex items-center gap-2 text-white">
+            <span class="text-sm font-bold" id="temp-val">--°C</span>
+            <span>☀️</span>
+        </div>
+    </div>
+
+    <button @click="mobileMenu = !mobileMenu" class="lg:hidden p-2 text-white ml-4">
+        <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16m-7 6h7"></path></svg>
+    </button>
+
+    <div x-show="mobileMenu" x-transition x-cloak class="fixed inset-0 bg-summit-dark z-[60] flex flex-col p-10">
+        <button @click="mobileMenu = false" class="self-end text-white text-4xl">&times;</button>
+        <div class="flex flex-col gap-8 mt-10 font-heading text-5xl uppercase italic tracking-widest">
+            <a @click="mobileMenu = false" href="#status" class="text-white hover:text-summit-orange">Status</a>
+            <a @click="mobileMenu = false" href="#destinasi" class="text-white hover:text-summit-orange">Destinasi</a>
+            <a @click="mobileMenu = false" href="#persiapan" class="text-white hover:text-summit-orange">Persiapan</a>
+            <a @click="mobileMenu = false" href="#komunitas" class="text-white hover:text-summit-orange">Komunitas</a>
+        </div>
+    </div>
+</nav>
+
+    <section class="relative min-h-screen flex items-center px-6 md:px-16 overflow-hidden mountain-bg">
+        <div class="absolute inset-0 hero-gradient"></div>
+        
+        <div class="relative z-10 max-w-5xl pt-20">
+            <div class="flex items-center gap-3 mb-6">
+                <span class="h-0.5 w-12 bg-summit-orange"></span>
+                <p class="text-summit-orange font-bold uppercase tracking-[0.3em] text-sm md:text-base">Experience the Height</p>
+            </div>
+            
+            <h1 class="font-heading text-7xl md:text-[9.5rem] leading-[0.9] mb-8 uppercase italic font-black fix-italic">
+                Puncak <br> 
+                <span class="bg-gradient-to-r from-white via-white to-white/40 bg-clip-text text-transparent">Bukan Akhir .</span>
+            </h1>
+
+            <p class="text-gray-300 text-lg md:text-xl max-w-xl mb-10 leading-relaxed font-light">
+                Muncak tanpa ribet, pulang tanpa lecet. Sewa gear kelas dunia sekarang, pantau jalur dalam satu genggaman, dan taklukkan atap Indonesia dengan rasa aman.
+            </p>
+
+            <div class="flex flex-wrap justify-start items-center gap-6">
+                <a href="#destinasi" class="bg-summit-orange text-white px-10 py-5 rounded-2xl font-bold uppercase tracking-widest hover:shadow-[0_0_30px_rgba(255,107,53,0.4)] transition-all hover:-translate-y-1">
+                    Booking Now !
+                </a>
+                
+                <div class="flex items-center gap-4 group cursor-pointer border border-white/10 px-8 py-5 rounded-2xl hover:bg-white/5 transition">
+                    <div class="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center group-hover:scale-110 transition shrink-0">
+                        <svg class="w-5 h-5 fill-current text-white" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+                    </div>
+                    <a href="/dashboard.html" class="font-bold uppercase tracking-widest text-sm whitespace-nowrap">Demo Admin</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="absolute bottom-10 right-6 md:right-16 flex justify-end items-end z-20">
+            <div class="hidden lg:block max-w-xs text-right border-r-2 border-summit-orange pr-6 transition-all hover:pr-8">
+                <p class="text-[10px] text-gray-500 uppercase font-black mb-2 tracking-widest italic">Pesan Minggu Ini</p>
+                <p class="text-xs italic text-gray-300 leading-relaxed">
+                "Jangan mengambil apapun selain gambar, jangan meninggalkan apapun selain jejak."
+                </p>
+            </div>
+        </div>
+    </section>
+
+   <section id="rental" class="py-32 px-6 md:px-16 bg-summit-dark relative overflow-hidden">
+    <div class="flex flex-col md:flex-row justify-between items-end mb-16 gap-8">
+        <div>
+            <h2 class="font-heading text-6xl md:text-8xl leading-none uppercase text-white">Gear <br> <span class="text-stroke">Ready Stock</span></h2>
+            <p class="text-gray-500 mt-4 max-w-md uppercase tracking-widest text-xs font-bold">Alat standar ekspedisi untuk menghadapi cuaca ekstrem.</p>
+        </div>
+        <div class="flex items-center gap-4 bg-summit-orange/10 border border-summit-orange/20 px-6 py-3 rounded-2xl">
+            <span class="relative flex h-3 w-3">
+                <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-summit-orange opacity-75"></span>
+                <span class="relative inline-flex rounded-full h-3 w-3 bg-summit-orange"></span>
+            </span>
+            <p class="text-xs font-black uppercase tracking-[0.2em] text-summit-orange">Tersedia untuk disewa</p>
+        </div>
+    </div>
+
+    <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+        
+        <div class="lg:col-span-1 space-y-4">
+            <div class="p-8 bg-white/[0.02] border border-white/5 rounded-[2.5rem] relative overflow-hidden group">
+                <div class="relative z-10">
+                    <p class="text-summit-orange text-[10px] font-black uppercase tracking-widest mb-2">Rekomendasi Hari Ini</p>
+                    <h4 class="font-heading text-3xl uppercase italic mb-4 text-white">Jaket Down <br> Heavy Duty</h4>
+                    <p class="text-gray-500 text-xs leading-relaxed mb-6">Suhu Rinjani mencapai 10°C malam ini. Jangan ambil risiko dengan jaket biasa.</p>
+                    <div class="flex justify-between items-center">
+                        <span class="text-white font-bold">Rp 45.000<span class="text-gray-500 text-[10px]">/hari</span></span>
+                        <button class="bg-white/10 hover:bg-white text-white hover:text-black px-4 py-2 rounded-xl text-[10px] font-black uppercase transition-all">Sewa</button>
+                    </div>
+                </div>
+                <div class="absolute -right-4 -bottom-4 opacity-10 group-hover:scale-110 transition-transform duration-700">
+                    <svg class="w-32 h-32 text-white" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2L2 19h20L12 2zm0 3l7.5 13h-15L12 5z"/></svg>
+                </div>
+            </div>
+
+            <div class="p-8 bg-gradient-to-br from-neutral-900 to-black border border-white/5 rounded-[2.5rem] group hover:border-summit-orange/50 transition-all">
+                <div class="flex justify-between items-center mb-6">
+                    <h4 class="font-heading text-2xl uppercase italic text-white">Full Set <br> Beginner</h4>
+                    <span class="px-3 py-1 bg-summit-orange text-white text-[9px] font-black rounded-full">BEST VALUE</span>
+                </div>
+                <ul class="text-[10px] text-gray-400 space-y-2 uppercase tracking-widest mb-8">
+                    <li class="flex items-center gap-2"><span class="text-summit-orange">✓</span> Carrier 60L</li>
+                    <li class="flex items-center gap-2"><span class="text-summit-orange">✓</span> Tenda Kap. 2</li>
+                    <li class="flex items-center gap-2"><span class="text-summit-orange">✓</span> Matras & Sleeping Bag</li>
+                </ul>
+                <button class="w-full py-4 bg-white/5 border border-white/10 rounded-2xl text-white font-black text-xs uppercase hover:bg-summit-orange hover:border-summit-orange transition-all">Cek Paket - Rp 120k</button>
+            </div>
+        </div>
+
+        <div class="lg:col-span-2 relative rounded-[3rem] overflow-hidden bg-neutral-900 border border-white/5 group">
+            <img src="https://images.unsplash.com/photo-1515161352350-35240c71095c?q=80&w=1200&auto=format&fit=crop" class="absolute inset-0 w-full h-full object-cover opacity-40 group-hover:scale-105 transition-transform duration-[2s]" alt="Tent Rental">
+            <div class="absolute inset-0 bg-gradient-to-t from-summit-dark via-summit-dark/40 to-transparent"></div>
+            
+            <div class="relative z-10 h-full p-12 flex flex-col justify-end">
+                <div class="flex flex-col md:flex-row justify-between items-end gap-6">
+                    <div class="max-w-md">
+                        <div class="flex items-center gap-2 mb-4">
+                            <span class="w-8 h-[1px] bg-summit-orange"></span>
+                            <p class="text-summit-orange text-[10px] font-black uppercase tracking-[0.4em]">Premium Collection</p>
+                        </div>
+                        <h3 class="font-heading text-6xl uppercase italic leading-none text-white mb-6">Tenda Geodesic <br> V-Series</h3>
+                        <p class="text-gray-300 text-sm leading-relaxed mb-8">Dirancang khusus untuk badai gunung tinggi. Double layer, frame alloy ringan, dan ruang luas untuk 4 orang.</p>
+                        
+                        <div class="flex items-center gap-8">
+                            <div>
+                                <p class="text-[10px] font-black uppercase text-gray-500 mb-1">Durability</p>
+                                <div class="flex gap-1">
+                                    <span class="w-4 h-1 bg-summit-orange"></span>
+                                    <span class="w-4 h-1 bg-summit-orange"></span>
+                                    <span class="w-4 h-1 bg-summit-orange"></span>
+                                    <span class="w-4 h-1 bg-summit-orange"></span>
+                                    <span class="w-4 h-1 bg-white/20"></span>
+                                </div>
+                            </div>
+                            <div>
+                                <p class="text-[10px] font-black uppercase text-gray-500 mb-1">Weight</p>
+                                <p class="text-white font-bold text-sm">2.4 KG</p>
+                            </div>
+                        </div>
+                    </div>         
+                    <div class="text-right flex flex-col items-end">
+                        <p class="text-5xl font-heading italic text-white mb-2">Rp 75K</p>
+                        <p class="text-[10px] font-bold uppercase text-gray-500 mb-6 tracking-widest">Per 24 Jam</p>
+                        <a href="/summit-rental.html" class="bg-white text-black px-10 py-4 rounded-2xl font-black uppercase text-xs tracking-widest hover:bg-summit-orange hover:text-white transition-all shadow-xl">Booking Sekarang</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+    <section class="py-32 px-6 md:px-16 bg-summit-gray/10 relative">
+    <div class="max-w-7xl mx-auto">
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-20 items-center">
+            
+            <div class="relative">
+                <div class="absolute -top-10 -left-10 w-40 h-40 bg-summit-orange/20 rounded-full blur-3xl"></div>
+                <div class="relative rounded-[3rem] overflow-hidden border border-white/10 shadow-2xl">
+                    <img src="https://images.unsplash.com/photo-1551632811-561732d1e306?auto=format&fit=crop&q=80&w=800" 
+                         alt="Hiking Gear" 
+                         class="w-full h-[600px] object-cover">
+                    <div class="absolute inset-0 bg-gradient-to-t from-summit-dark via-transparent to-transparent"></div>
+                    <div class="absolute bottom-10 left-10">
+                        <p class="text-summit-orange font-bold text-xs tracking-widest uppercase mb-2">Safety First</p>
+                        <h4 class="font-heading text-4xl uppercase italic">Persiapan adalah <br> Kunci Keselamatan</h4>
+                    </div>
+                </div>
+            </div>
+
+            <div class="space-y-10">
+                <div>
+                    <h2 class="font-heading text-6xl md:text-7xl leading-none uppercase mb-6">Alat Wajib <br> <span class="text-stroke">Pendaki</span></h2>
+                    <p class="text-gray-400 leading-relaxed max-w-md">
+                        Jangan biarkan logistik menghambat langkahmu. Kami merangkum daftar perlengkapan esensial untuk memastikan pendakianmu aman dan nyaman.
+                    </p>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                    <div class="flex items-start gap-4 p-6 bg-white/5 border border-white/5 rounded-3xl hover:border-summit-orange/50 transition-all group">
+                        <div class="w-12 h-12 bg-summit-orange/10 rounded-2xl flex items-center justify-center text-summit-orange group-hover:scale-110 transition">
+                            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"></path></svg>
+                        </div>
+                        <div>
+                            <h5 class="font-bold text-sm uppercase tracking-widest mb-1">Safety Kit</h5>
+                            <p class="text-[11px] text-gray-500 uppercase font-medium">P3K & Emergency Blanket</p>
+                        </div>
+                    </div>
+
+                    <div class="flex items-start gap-4 p-6 bg-white/5 border border-white/5 rounded-3xl hover:border-summit-orange/50 transition-all group">
+                        <div class="w-12 h-12 bg-summit-orange/10 rounded-2xl flex items-center justify-center text-summit-orange group-hover:scale-110 transition">
+                            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"></path></svg>
+                        </div>
+                        <div>
+                            <h5 class="font-bold text-sm uppercase tracking-widest mb-1">Navigation</h5>
+                            <p class="text-[11px] text-gray-500 uppercase font-medium">Peta Offline & Kompas</p>
+                        </div>
+                    </div>
+
+                    <div class="flex items-start gap-4 p-6 bg-white/5 border border-white/5 rounded-3xl hover:border-summit-orange/50 transition-all group">
+                        <div class="w-12 h-12 bg-summit-orange/10 rounded-2xl flex items-center justify-center text-summit-orange group-hover:scale-110 transition">
+                            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"></path></svg>
+                        </div>
+                        <div>
+                            <h5 class="font-bold text-sm uppercase tracking-widest mb-1">Camp Gear</h5>
+                            <p class="text-[11px] text-gray-500 uppercase font-medium">Tent, Bag & Stove</p>
+                        </div>
+                    </div>
+
+                    <div class="flex items-start gap-4 p-6 bg-white/5 border border-white/5 rounded-3xl hover:border-summit-orange/50 transition-all group">
+                        <div class="w-12 h-12 bg-summit-orange/10 rounded-2xl flex items-center justify-center text-summit-orange group-hover:scale-110 transition">
+                            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"></path></svg>
+                        </div>
+                        <div>
+                            <h5 class="font-bold text-sm uppercase tracking-widest mb-1">Apparel</h5>
+                            <p class="text-[11px] text-gray-500 uppercase font-medium">Layering System & Shoes</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="pt-6">
+                    <button class="group flex items-center gap-6 font-bold uppercase tracking-[0.3em] text-sm hover:text-summit-orange transition">
+                        <span>Download Full Checklist</span>
+                        <div class="w-12 h-px bg-white/20 group-hover:w-20 group-hover:bg-summit-orange transition-all"></div>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="py-24 px-6 md:px-16 bg-summit-dark">
+    <div class="max-w-6xl mx-auto border border-white/5 bg-white/[0.02] rounded-[3rem] p-12 md:p-20">
+        <h2 class="font-heading text-5xl md:text-6xl mb-16 uppercase italic text-center">Mulai <span class="text-summit-orange">Petualanganmu</span></h2>
+        
+        <div class="grid grid-cols-1 md:grid-cols-4 gap-12 relative">
+            <div class="hidden md:block absolute top-12 left-20 right-20 h-px bg-gradient-to-r from-transparent via-white/20 to-transparent"></div>
+
+            <div class="relative z-10 text-center group">
+                <div class="w-24 h-24 bg-summit-gray border border-white/10 rounded-3xl flex items-center justify-center mx-auto mb-6 group-hover:border-summit-orange transition-colors">
+                    <span class="font-heading text-4xl text-summit-orange">01</span>
+                </div>
+                <h5 class="font-bold uppercase tracking-widest text-sm mb-2">Pilih Jalur</h5>
+                <p class="text-xs text-gray-500 uppercase tracking-tighter">Tentukan destinasi & cek kuota harian.</p>
+            </div>
+
+            <div class="relative z-10 text-center group">
+                <div class="w-24 h-24 bg-summit-gray border border-white/10 rounded-3xl flex items-center justify-center mx-auto mb-6 group-hover:border-summit-orange transition-colors">
+                    <span class="font-heading text-4xl text-summit-orange">02</span>
+                </div>
+                <h5 class="font-bold uppercase tracking-widest text-sm mb-2">Registrasi</h5>
+                <p class="text-xs text-gray-500 uppercase tracking-tighter">Upload SIMAKSI & surat kesehatan.</p>
+            </div>
+
+            <div class="relative z-10 text-center group">
+                <div class="w-24 h-24 bg-summit-gray border border-white/10 rounded-3xl flex items-center justify-center mx-auto mb-6 group-hover:border-summit-orange transition-colors">
+                    <span class="font-heading text-4xl text-summit-orange">03</span>
+                </div>
+                <h5 class="font-bold uppercase tracking-widest text-sm mb-2">Persiapan</h5>
+                <p class="text-xs text-gray-500 uppercase tracking-tighter">Packing logistik & cek kondisi fisik.</p>
+            </div>
+
+            <div class="relative z-10 text-center group">
+                <div class="w-24 h-24 bg-summit-orange rounded-3xl flex items-center justify-center mx-auto mb-6 shadow-lg shadow-summit-orange/20">
+                    <svg class="w-10 h-10 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
+                </div>
+                <h5 class="font-bold uppercase tracking-widest text-sm mb-2 text-summit-orange">Summit!</h5>
+                <p class="text-xs text-gray-500 uppercase tracking-tighter">Selamat menikmati atap dunia.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section id="destinasi" class="py-32 px-6 md:px-16 bg-summit-dark relative overflow-hidden">
+  
+  <div class="flex flex-col md:flex-row justify-between items-end mb-20 gap-8">
+    <div class="max-w-2xl">
+      <h2 class="font-heading text-6xl md:text-8xl leading-none uppercase tracking-tighter text-white">
+        Eksplorasi <br /> <span class="text-stroke opacity-60 italic">Nusantara</span>
+      </h2>
+    </div>
+    <p class="text-gray-500 max-w-xs md:text-right text-sm italic font-light leading-relaxed">
+      Koleksi puncak ikonik Indonesia dengan panduan pendakian yang presisi dan profesional.
+    </p>
+  </div>
+
+  <div class="grid grid-cols-1 md:grid-cols-4 gap-6 h-auto">
+    
+    <div class="md:col-span-2 md:row-span-2 group relative h-[600px] md:h-full rounded-[2.5rem] overflow-hidden cursor-pointer border border-white/5 bg-neutral-900 transition-all duration-500">
+      <img src="https://images.unsplash.com/photo-1698267703889-06c41f9acba5?q=80&w=929&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" class="w-full h-full object-cover group-hover:scale-110 grayscale group-hover:grayscale-0 transition-all duration-1000" alt="Rinjani">
+      <div class="absolute inset-0 bg-gradient-to-t from-black via-black/20 to-transparent"></div>
+      <div class="absolute top-8 left-8 bg-summit-orange text-[10px] font-black px-4 py-1.5 rounded-full uppercase tracking-widest text-white shadow-lg">Most Booked</div>
+      <div class="absolute bottom-10 left-10 right-10">
+        <p class="text-summit-orange font-bold text-xs tracking-[0.3em] uppercase mb-2">Lombok</p>
+        <h3 class="font-heading text-6xl mb-6 uppercase italic text-white">Rinjani</h3>
+        <div class="flex items-center gap-4">
+          <span class="text-[10px] font-bold border border-white/30 text-white px-4 py-2 rounded-full uppercase tracking-widest bg-white/5 backdrop-blur-md">3.726 Mdpl</span>
+          <span class="text-red-500 font-black tracking-widest text-sm italic uppercase underline">Hard</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="md:col-span-2 group relative h-[350px] rounded-[2.5rem] overflow-hidden cursor-pointer border border-white/5 bg-neutral-900 transition-all duration-500">
+      <img src="https://images.unsplash.com/photo-1696220877004-aa11575504ab?q=80&w=774&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" class="w-full h-full object-cover group-hover:scale-110 transition-all duration-1000" alt="Bromo">
+      <div class="absolute inset-0 bg-black/40 group-hover:bg-black/20 transition-all duration-500"></div>
+      <div class="absolute bottom-8 left-10 flex justify-between items-end w-[calc(100%-80px)]">
+        <div>
+          <p class="text-summit-orange font-bold text-[10px] tracking-[0.3em] uppercase mb-1 text-white">Jawa Timur</p>
+          <h3 class="font-heading text-4xl uppercase italic text-white leading-none">Bromo</h3>
+        </div>
+        <span class="text-summit-accent font-black tracking-widest text-xs italic uppercase border-b-2 border-summit-accent">Easy</span>
+      </div>
+    </div>
+
+    <div class="group relative h-[350px] rounded-[2.5rem] overflow-hidden cursor-pointer border border-white/5 bg-neutral-900 transition-all duration-500">
+      <img src="https://images.unsplash.com/photo-1535968881874-0c39f1503640?q=80&w=464&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" class="w-full h-full object-cover group-hover:scale-110 transition-all duration-1000" alt="Semeru">
+      <div class="absolute inset-0 bg-black/50"></div>
+      <div class="absolute inset-0 flex flex-col justify-center items-center text-center p-6 translate-y-4 group-hover:translate-y-0 transition-all duration-500">
+        <h3 class="font-heading text-3xl uppercase italic text-white mb-2">Semeru</h3>
+        <p class="text-red-400 font-bold text-[9px] tracking-widest uppercase">Extreme</p>
+      </div>
+    </div>
+
+    <div class="group relative h-[350px] rounded-[2.5rem] overflow-hidden cursor-pointer border border-white/5 bg-neutral-900 transition-all duration-500 text-white">
+      <img src="https://plus.unsplash.com/premium_photo-1676218966210-298056b2b978?q=80&w=923&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" class="w-full h-full object-cover opacity-60 group-hover:opacity-100 transition-all duration-1000" alt="Merbabu">
+      <div class="absolute bottom-8 left-8">
+        <h3 class="font-heading text-3xl uppercase italic leading-none">Merbabu</h3>
+        <p class="text-blue-400 text-[10px] font-bold mt-2 tracking-widest uppercase">Medium</p>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<section class="py-32 px-6 md:px-16 bg-[#0A0A0A] relative overflow-hidden">
+    <div class="absolute -bottom-24 -right-24 w-80 h-80 bg-summit-orange/10 rounded-full blur-[100px]"></div>
+
+    <div class="max-w-7xl mx-auto">
+        <div class="flex flex-col md:flex-row justify-between items-start mb-16 gap-8">
+            <div>
+                <h2 class="font-heading text-6xl md:text-7xl leading-none uppercase mb-4 text-white">Jejak <br> <span class="text-stroke">Komunitas</span></h2>
+                <p class="text-gray-500 max-w-sm text-sm uppercase tracking-widest font-bold">Bagikan ceritamu di atap dunia.</p>
+            </div>
+            <button class="bg-white text-black px-8 py-4 rounded-2xl font-bold uppercase tracking-tighter hover:bg-summit-orange hover:text-white transition-all flex items-center gap-3 group">
+                Gabung Komunitas
+                <svg class="w-5 h-5 group-hover:translate-x-2 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"></path></svg>
+            </button>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-4 md:grid-rows-2 gap-4 h-auto md:h-[700px]">
+            
+            <div class="md:col-span-2 md:row-span-2 relative rounded-[2.5rem] overflow-hidden group cursor-pointer border border-white/5">
+                <img src="https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&q=80&w=800" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700">
+                <div class="absolute inset-0 bg-gradient-to-t from-black via-transparent to-transparent"></div>
+                <div class="absolute bottom-10 left-10 right-10">
+                    <div class="flex items-center gap-3 mb-4">
+                        <img src="https://i.pravatar.cc/150?u=1" class="w-10 h-10 rounded-full border-2 border-summit-orange">
+                        <span class="font-bold text-sm">@ari_petualang</span>
+                    </div>
+                    <h4 class="font-heading text-4xl uppercase italic mb-2 text-white">Melihat "Samudra di Atas Awan" Semeru</h4>
+                    <p class="text-gray-400 text-sm line-clamp-2">Pengalaman tak terlupakan saat mencapai puncak Mahameru tepat saat matahari terbit...</p>
+                </div>
+            </div>
+
+            <div class="bg-summit-orange rounded-[2.5rem] p-10 flex flex-col justify-between group hover:rotate-1 transition-transform">
+                <svg class="w-10 h-10 text-white" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2L1 21h22L12 2zm0 3.45l8.27 14.3H3.73L12 5.45z"/></svg>
+                <div>
+                    <p class="text-5xl font-heading text-white">12K+</p>
+                    <p class="text-xs font-black uppercase tracking-widest text-white/80">Anggota Aktif</p>
+                </div>
+            </div>
+
+            <div class="bg-summit-gray rounded-[2.5rem] p-10 border border-white/10 flex flex-col justify-between hover:-rotate-1 transition-transform">
+                <div class="flex -space-x-4">
+                    <img src="https://i.pravatar.cc/150?u=2" class="w-12 h-12 rounded-full border-4 border-summit-gray">
+                    <img src="https://i.pravatar.cc/150?u=3" class="w-12 h-12 rounded-full border-4 border-summit-gray">
+                    <img src="https://i.pravatar.cc/150?u=4" class="w-12 h-12 rounded-full border-4 border-summit-gray">
+                </div>
+                <p class="text-sm font-bold leading-tight uppercase italic text-white">Diskusi Jalur Merbabu via Selo (12 Menit Lalu)</p>
+            </div>
+
+            <div class="md:col-span-2 relative rounded-[2.5rem] overflow-hidden group cursor-pointer border border-white/5 h-[300px] md:h-auto">
+                <img src="https://images.unsplash.com/photo-1533240332313-0db49b459ad6?auto=format&fit=crop&q=80&w=800" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700">
+                <div class="absolute inset-0 bg-black/40 group-hover:bg-black/20 transition-colors"></div>
+                <div class="absolute inset-0 flex items-center justify-center">
+                    <div class="text-center">
+                        <p class="font-heading text-5xl uppercase italic text-white">Galeri Pendaki</p>
+                        <p class="text-[10px] font-black tracking-[0.4em] uppercase text-summit-orange mt-2">Lihat 500+ Foto Baru</p>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+
+<footer class="bg-summit-gray/20 pt-24 pb-12 px-6 md:px-16 border-t border-white/5">
+    <div class="grid grid-cols-1 md:grid-cols-4 gap-16 mb-24">
+        <div class="md:col-span-2">
+            <div class="flex items-center gap-2 mb-8">
+                <div class="bg-summit-orange w-8 h-8 rounded flex items-center justify-center">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6"></path></svg>
+                </div>
+                <span class="font-heading text-4xl tracking-tighter uppercase italic text-white">Summit<span class="text-summit-orange">Seeker</span></span>
+            </div>
+            <p class="text-gray-500 max-w-sm mb-10 leading-relaxed font-light italic">"Mari bersama melestarikan alam Indonesia, menjaga setiap jengkal tanah air untuk generasi mendatang."</p>
+            <div class="flex gap-6 text-gray-400 font-bold text-[10px] tracking-widest uppercase">
+                <a href="#" class="hover:text-summit-orange transition">Instagram</a>
+                <a href="#" class="hover:text-summit-orange transition">Youtube</a>
+            </div>
+        </div>
+
+        <div>
+            <h4 class="font-bold text-[10px] uppercase tracking-[0.3em] mb-10 text-white border-l-2 border-summit-orange pl-4">Navigation</h4>
+            <ul class="space-y-4 text-gray-500 text-sm font-medium uppercase tracking-tighter">
+                <li><a href="#" class="hover:text-white transition">Pulau Jawa</a></li>
+                <li><a href="#" class="hover:text-white transition">Lombok</a></li>
+                <li><a href="#" class="hover:text-white transition">Sumatera</a></li>
+                <li><a href="#" class="hover:text-white transition">Sulawesi</a></li>
+            </ul>
+        </div>
+
+        <div>
+            <h4 class="font-bold text-[10px] uppercase tracking-[0.3em] mb-10 text-white border-l-2 border-summit-orange pl-4">Newsletter</h4>
+            <div class="relative group">
+                <input type="email" placeholder="Email..." class="w-full bg-white/5 border border-white/10 rounded-2xl px-6 py-4 text-sm focus:outline-none focus:border-summit-orange transition-all font-light text-white">
+                <button class="absolute right-2 top-2 bg-summit-orange text-white px-5 py-2 rounded-xl text-xs font-black uppercase shadow-lg hover:scale-105 transition">Gabung</button>
+            </div>
+            <p class="text-[9px] text-gray-600 mt-4 uppercase tracking-widest font-bold">Dapatkan info cuaca & perizinan terbaru.</p>
+        </div>
+    </div>
+
+    <div class="pt-12 border-t border-white/5 flex flex-col md:flex-row justify-between items-center gap-6">
+        <div class="flex flex-col items-center md:items-start">
+            <p class="text-[10px] text-gray-500 uppercase tracking-[0.2em] font-medium">© 2026 Summit Seeker Interactive</p>
+            <p class="text-[11px] text-white/40 uppercase tracking-[0.3em] font-black mt-1">
+                Designed & Built by <span class="text-summit-orange">Ivan Wijayana</span> — Pecinta Alam Indonesia
+            </p>
+        </div>
+        
+        <div class="flex gap-8 text-[10px] text-gray-600 uppercase font-bold tracking-widest">
+            <span class="hover:text-white cursor-pointer transition">Lestari!</span>
+            <span class="hover:text-white cursor-pointer transition">Salam Rimba</span>
+        </div>
+    </div>
+</footer>
+
+    <script>
+        // Update Jam Realtime Indonesia
+        function updateClock() {
+            const now = new Date();
+            const options = { hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: false };
+            document.getElementById('real-time-clock').innerText = now.toLocaleTimeString('en-GB', options);
+        }
+        setInterval(updateClock, 1000);
+        updateClock();
+
+        // Update Cuaca (Simulasi Realtime)
+        async function fetchWeather() {
+            const tempVal = document.getElementById('temp-val');
+            try {
+                setTimeout(() => {
+                    const randomTemp = Math.floor(Math.random() * (32 - 24 + 1)) + 24; // Suhu rata-rata Indo
+                    tempVal.innerText = `${randomTemp}°C`;
+                }, 1000);
+            } catch (error) {
+                tempVal.innerText = "N/A";
+            }
+        }
+        fetchWeather();
+    </script>
+</body>
+</html>

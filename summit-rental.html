@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gear Hub | SummitSeeker Rental</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script defer src="https://unpkg.com/alpinejs@3.x.x/dist/cdn.min.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@300;400;600;900&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Inter', sans-serif; background-color: #0A0A0A; color: white; }
+        .font-heading { font-family: 'Bebas Neue', sans-serif; }
+        .text-stroke { -webkit-text-stroke: 1px rgba(255, 255, 255, 0.2); color: transparent; }
+        .bg-summit-orange { background-color: #FF6B35; }
+        .text-summit-orange { color: #FF6B35; }
+        
+        /* Smooth Transition */
+        .card-enter { transition: all 0.4s ease-out; }
+        
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar { width: 4px; }
+        ::-webkit-scrollbar-track { background: #0A0A0A; }
+        ::-webkit-scrollbar-thumb { background: #FF6B35; }
+    </style>
+</head>
+<body x-data="{ category: 'all' }">
+
+    <nav class="py-6 px-6 md:px-16 flex justify-between items-center border-b border-white/5 bg-black/80 backdrop-blur-xl sticky top-0 z-50">
+        <a href="index.html" class="flex items-center gap-3 group">
+            <div class="bg-summit-orange p-1.5 rounded-xl group-hover:-rotate-12 transition-transform duration-300">
+                <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"></path></svg>
+            </div>
+            <span class="font-heading text-3xl tracking-tighter uppercase italic">Summit<span class="text-summit-orange">Seeker</span></span>
+        </a>
+        <div class="hidden md:flex gap-8 text-[10px] font-black uppercase tracking-[0.3em] text-gray-500">
+            <span class="hover:text-white transition-colors cursor-default">High Performance Gear</span>
+            <span class="text-summit-orange underline decoration-2 underline-offset-4">Rental Hub</span>
+        </div>
+    </nav>
+
+    <header class="relative pt-24 pb-12 px-6 md:px-16 max-w-7xl mx-auto overflow-hidden">
+        <div class="relative z-10">
+            <span class="text-summit-orange text-xs font-black uppercase tracking-[0.5em] mb-4 block">Available Equipment</span>
+            <h1 class="font-heading text-8xl md:text-[12rem] leading-[0.8] uppercase italic mb-12">Gear <br> <span class="text-stroke">Catalog</span></h1>
+            
+            <div class="flex flex-wrap gap-3 md:gap-4 mt-16">
+                <template x-for="item in ['all', 'tenda', 'carrier', 'apparel', 'lighting']">
+                    <button @click="category = item" 
+                            :class="category === item ? 'bg-white text-black' : 'bg-white/5 text-gray-500 hover:bg-white/10'"
+                            class="px-8 py-3 rounded-full text-[10px] font-black uppercase tracking-widest transition-all duration-300"
+                            x-text="item === 'all' ? 'Show All' : item">
+                    </button>
+                </template>
+            </div>
+        </div>
+        <span class="absolute -right-20 bottom-0 font-heading text-[20rem] text-white/[0.02] uppercase italic select-none">SEEKER</span>
+    </header>
+
+ <main class="px-6 md:px-16 pb-40 max-w-7xl mx-auto">
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-8">
+        
+        <div x-show="category === 'all' || category === 'tenda'" 
+             class="group bg-neutral-900/40 border border-white/5 rounded-[2.5rem] p-5 hover:border-summit-orange/50 transition-all duration-500 flex flex-col h-full">
+            
+            <div class="relative h-72 rounded-[2rem] overflow-hidden mb-6 bg-neutral-800 shrink-0">
+                <img src="https://images.unsplash.com/photo-1504280390367-361c6d9f38f4?q=80&w=600" class="w-full h-full object-cover grayscale group-hover:grayscale-0 group-hover:scale-110 transition-all duration-700">
+                <div class="absolute top-4 left-4">
+                    <span class="bg-black/60 backdrop-blur-md text-[8px] font-black px-4 py-2 rounded-full uppercase text-white tracking-widest border border-white/10">Double Layer</span>
+                </div>
+            </div>
+
+            <div class="px-2 flex flex-col flex-grow">
+                <div class="flex justify-between items-start mb-1">
+                    <h3 class="font-heading text-4xl uppercase italic leading-none tracking-tight">Arei M-40</h3>
+                    <div class="text-right shrink-0">
+                        <p class="text-[8px] text-gray-500 uppercase font-black">Per Day</p>
+                        <p class="text-xl font-heading text-summit-orange">45K</p>
+                    </div>
+                </div>
+                <p class="text-[10px] text-gray-500 uppercase tracking-[0.2em] mb-8 font-semibold">Tenda Kapasitas 4 Orang</p>
+                
+                <div class="mt-auto">
+                    <a href="https://wa.me/628123456789?text=Halo%20Admin,%20saya%20mau%20sewa%20Tenda%20Arei%20M40" 
+                       class="flex items-center justify-center gap-3 w-full bg-white text-black group-hover:bg-summit-orange group-hover:text-white py-4 rounded-2xl text-[10px] font-black uppercase tracking-[0.2em] transition-all duration-300 shadow-lg">
+                        Book Gear
+                        <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.025 3.312l-.542 2.01 2.035-.54c.953.52 1.908.925 3.25.925 3.182 0 5.767-2.587 5.768-5.767 0-3.18-2.585-5.766-5.768-5.766zm3.29 8.087c-.147.414-.711.762-1.028.81-.317.048-.614.074-1.63-.33-1.015-.402-1.928-1.403-2.37-2.002-.077-.103-.556-.74-.556-1.41 0-.67.35-.99.475-1.123.125-.133.274-.167.366-.167h.262c.083 0 .193-.03.3.238.113.284.385.935.418 1.003.033.067.054.146.01.233-.044.088-.066.143-.132.22-.066.077-.138.172-.198.23-.067.067-.137.14-.06.273.078.133.344.568.74 1.104.51.69.94 1.104 1.083 1.17.143.067.227.058.312-.04.084-.1.36-.42.456-.563.097-.144.194-.12.327-.072.133.048.847.4 1.003.473.14.06.233.09.266.144.034.053.034.31-.113.725z"/></svg>
+                    </a>
+                </div>
+            </div>
+        </div>
+                <div x-show="category === 'all' || category === 'tenda'" 
+             class="group bg-neutral-900/40 border border-white/5 rounded-[2.5rem] p-5 hover:border-summit-orange/50 transition-all duration-500 flex flex-col h-full">
+            
+            <div class="relative h-72 rounded-[2rem] overflow-hidden mb-6 bg-neutral-800 shrink-0">
+                <img src="https://images.unsplash.com/photo-1504280390367-361c6d9f38f4?q=80&w=600" class="w-full h-full object-cover grayscale group-hover:grayscale-0 group-hover:scale-110 transition-all duration-700">
+                <div class="absolute top-4 left-4">
+                    <span class="bg-black/60 backdrop-blur-md text-[8px] font-black px-4 py-2 rounded-full uppercase text-white tracking-widest border border-white/10">Double Layer</span>
+                </div>
+            </div>
+
+            <div class="px-2 flex flex-col flex-grow">
+                <div class="flex justify-between items-start mb-1">
+                    <h3 class="font-heading text-4xl uppercase italic leading-none tracking-tight">Arei M-40</h3>
+                    <div class="text-right shrink-0">
+                        <p class="text-[8px] text-gray-500 uppercase font-black">Per Day</p>
+                        <p class="text-xl font-heading text-summit-orange">45K</p>
+                    </div>
+                </div>
+                <p class="text-[10px] text-gray-500 uppercase tracking-[0.2em] mb-8 font-semibold">Tenda Kapasitas 4 Orang</p>
+                
+                <div class="mt-auto">
+                    <a href="https://wa.me/628123456789?text=Halo%20Admin,%20saya%20mau%20sewa%20Tenda%20Arei%20M40" 
+                       class="flex items-center justify-center gap-3 w-full bg-white text-black group-hover:bg-summit-orange group-hover:text-white py-4 rounded-2xl text-[10px] font-black uppercase tracking-[0.2em] transition-all duration-300 shadow-lg">
+                        Book Gear
+                        <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.025 3.312l-.542 2.01 2.035-.54c.953.52 1.908.925 3.25.925 3.182 0 5.767-2.587 5.768-5.767 0-3.18-2.585-5.766-5.768-5.766zm3.29 8.087c-.147.414-.711.762-1.028.81-.317.048-.614.074-1.63-.33-1.015-.402-1.928-1.403-2.37-2.002-.077-.103-.556-.74-.556-1.41 0-.67.35-.99.475-1.123.125-.133.274-.167.366-.167h.262c.083 0 .193-.03.3.238.113.284.385.935.418 1.003.033.067.054.146.01.233-.044.088-.066.143-.132.22-.066.077-.138.172-.198.23-.067.067-.137.14-.06.273.078.133.344.568.74 1.104.51.69.94 1.104 1.083 1.17.143.067.227.058.312-.04.084-.1.36-.42.456-.563.097-.144.194-.12.327-.072.133.048.847.4 1.003.473.14.06.233.09.266.144.034.053.034.31-.113.725z"/></svg>
+                    </a>
+                </div>
+            </div>
+        </div>
+                <div x-show="category === 'all' || category === 'tenda'" 
+             class="group bg-neutral-900/40 border border-white/5 rounded-[2.5rem] p-5 hover:border-summit-orange/50 transition-all duration-500 flex flex-col h-full">
+            
+            <div class="relative h-72 rounded-[2rem] overflow-hidden mb-6 bg-neutral-800 shrink-0">
+                <img src="https://images.unsplash.com/photo-1504280390367-361c6d9f38f4?q=80&w=600" class="w-full h-full object-cover grayscale group-hover:grayscale-0 group-hover:scale-110 transition-all duration-700">
+                <div class="absolute top-4 left-4">
+                    <span class="bg-black/60 backdrop-blur-md text-[8px] font-black px-4 py-2 rounded-full uppercase text-white tracking-widest border border-white/10">Double Layer</span>
+                </div>
+            </div>
+
+            <div class="px-2 flex flex-col flex-grow">
+                <div class="flex justify-between items-start mb-1">
+                    <h3 class="font-heading text-4xl uppercase italic leading-none tracking-tight">Arei M-40</h3>
+                    <div class="text-right shrink-0">
+                        <p class="text-[8px] text-gray-500 uppercase font-black">Per Day</p>
+                        <p class="text-xl font-heading text-summit-orange">45K</p>
+                    </div>
+                </div>
+                <p class="text-[10px] text-gray-500 uppercase tracking-[0.2em] mb-8 font-semibold">Tenda Kapasitas 4 Orang</p>
+                
+                <div class="mt-auto">
+                    <a href="https://wa.me/628123456789?text=Halo%20Admin,%20saya%20mau%20sewa%20Tenda%20Arei%20M40" 
+                       class="flex items-center justify-center gap-3 w-full bg-white text-black group-hover:bg-summit-orange group-hover:text-white py-4 rounded-2xl text-[10px] font-black uppercase tracking-[0.2em] transition-all duration-300 shadow-lg">
+                        Book Gear
+                        <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.025 3.312l-.542 2.01 2.035-.54c.953.52 1.908.925 3.25.925 3.182 0 5.767-2.587 5.768-5.767 0-3.18-2.585-5.766-5.768-5.766zm3.29 8.087c-.147.414-.711.762-1.028.81-.317.048-.614.074-1.63-.33-1.015-.402-1.928-1.403-2.37-2.002-.077-.103-.556-.74-.556-1.41 0-.67.35-.99.475-1.123.125-.133.274-.167.366-.167h.262c.083 0 .193-.03.3.238.113.284.385.935.418 1.003.033.067.054.146.01.233-.044.088-.066.143-.132.22-.066.077-.138.172-.198.23-.067.067-.137.14-.06.273.078.133.344.568.74 1.104.51.69.94 1.104 1.083 1.17.143.067.227.058.312-.04.084-.1.36-.42.456-.563.097-.144.194-.12.327-.072.133.048.847.4 1.003.473.14.06.233.09.266.144.034.053.034.31-.113.725z"/></svg>
+                    </a>
+                </div>
+            </div>
+        </div>
+                <div x-show="category === 'all' || category === 'tenda'" 
+             class="group bg-neutral-900/40 border border-white/5 rounded-[2.5rem] p-5 hover:border-summit-orange/50 transition-all duration-500 flex flex-col h-full">
+            
+            <div class="relative h-72 rounded-[2rem] overflow-hidden mb-6 bg-neutral-800 shrink-0">
+                <img src="https://images.unsplash.com/photo-1504280390367-361c6d9f38f4?q=80&w=600" class="w-full h-full object-cover grayscale group-hover:grayscale-0 group-hover:scale-110 transition-all duration-700">
+                <div class="absolute top-4 left-4">
+                    <span class="bg-black/60 backdrop-blur-md text-[8px] font-black px-4 py-2 rounded-full uppercase text-white tracking-widest border border-white/10">Double Layer</span>
+                </div>
+            </div>
+
+            <div class="px-2 flex flex-col flex-grow">
+                <div class="flex justify-between items-start mb-1">
+                    <h3 class="font-heading text-4xl uppercase italic leading-none tracking-tight">Arei M-40</h3>
+                    <div class="text-right shrink-0">
+                        <p class="text-[8px] text-gray-500 uppercase font-black">Per Day</p>
+                        <p class="text-xl font-heading text-summit-orange">45K</p>
+                    </div>
+                </div>
+                <p class="text-[10px] text-gray-500 uppercase tracking-[0.2em] mb-8 font-semibold">Tenda Kapasitas 4 Orang</p>
+                
+                <div class="mt-auto">
+                    <a href="https://wa.me/628123456789?text=Halo%20Admin,%20saya%20mau%20sewa%20Tenda%20Arei%20M40" 
+                       class="flex items-center justify-center gap-3 w-full bg-white text-black group-hover:bg-summit-orange group-hover:text-white py-4 rounded-2xl text-[10px] font-black uppercase tracking-[0.2em] transition-all duration-300 shadow-lg">
+                        Book Gear
+                        <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.025 3.312l-.542 2.01 2.035-.54c.953.52 1.908.925 3.25.925 3.182 0 5.767-2.587 5.768-5.767 0-3.18-2.585-5.766-5.768-5.766zm3.29 8.087c-.147.414-.711.762-1.028.81-.317.048-.614.074-1.63-.33-1.015-.402-1.928-1.403-2.37-2.002-.077-.103-.556-.74-.556-1.41 0-.67.35-.99.475-1.123.125-.133.274-.167.366-.167h.262c.083 0 .193-.03.3.238.113.284.385.935.418 1.003.033.067.054.146.01.233-.044.088-.066.143-.132.22-.066.077-.138.172-.198.23-.067.067-.137.14-.06.273.078.133.344.568.74 1.104.51.69.94 1.104 1.083 1.17.143.067.227.058.312-.04.084-.1.36-.42.456-.563.097-.144.194-.12.327-.072.133.048.847.4 1.003.473.14.06.233.09.266.144.034.053.034.31-.113.725z"/></svg>
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        </div>
+</main>
+<section class="py-32 px-6 md:px-16 bg-summit-dark relative overflow-hidden border-t border-white/5">
+    <div class="max-w-7xl mx-auto">
+        <div class="flex flex-col md:flex-row justify-between items-end mb-24 gap-8">
+            <div>
+                <h2 class="font-heading text-6xl md:text-8xl leading-none uppercase text-white">Quality <br> <span class="text-stroke">Guaranteed</span></h2>
+                <p class="text-gray-500 mt-6 max-w-sm uppercase tracking-[0.3em] text-[10px] font-bold italic leading-relaxed">
+                    Kami tidak hanya menyewakan alat. Kami memastikan keamanan nyawa Anda di ketinggian.
+                </p>
+            </div>
+            <div class="hidden md:block">
+                <span class="font-heading text-9xl text-white/[0.03] italic">02</span>
+            </div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-12">
+            
+            <div class="group">
+                <div class="mb-8 relative inline-block">
+                    <div class="w-16 h-16 bg-summit-orange/10 rounded-2xl flex items-center justify-center group-hover:bg-summit-orange transition-all duration-500">
+                        <svg class="w-8 h-8 text-summit-orange group-hover:text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M19.428 15.428a2 2 0 00-1.022-.547l-2.387-.477a6 6 0 00-3.86.517l-.318.158a6 6 0 01-3.86.517L6.05 15.21a2 2 0 00-1.806.547M8 4h8l-1 1v5.172a2 2 0 00.586 1.414l5 5c1.26 1.26.367 3.414-1.415 3.414H4.828c-1.782 0-2.674-2.154-1.414-3.414l5-5A2 2 0 009 10.172V5L8 4z"></path></svg>
+                    </div>
+                </div>
+                <h4 class="font-heading text-3xl uppercase italic mb-4">Sterilized & Fresh</h4>
+                <p class="text-gray-500 text-xs leading-relaxed uppercase tracking-widest">
+                    Setiap sleeping bag, jaket, dan tenda dicuci menggunakan antiseptik khusus outdoor. Tidak ada bau keringat orang lain, 100% higienis.
+                </p>
+            </div>
+
+            <div class="group border-y md:border-y-0 md:border-x border-white/5 py-12 md:py-0 md:px-12">
+                <div class="mb-8 relative inline-block">
+                    <div class="w-16 h-16 bg-summit-orange/10 rounded-2xl flex items-center justify-center group-hover:bg-summit-orange transition-all duration-500">
+                        <svg class="w-8 h-8 text-summit-orange group-hover:text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"></path></svg>
+                    </div>
+                </div>
+                <h4 class="font-heading text-3xl uppercase italic mb-4">Safety Checked</h4>
+                <p class="text-gray-500 text-xs leading-relaxed uppercase tracking-widest">
+                    Frame tenda dicek retakannya, zipper carrier dilubrikasi, dan waterproofing dipastikan aman sebelum alat keluar dari basecamp.
+                </p>
+            </div>
+
+            <div class="group">
+                <div class="mb-8 relative inline-block">
+                    <div class="w-16 h-16 bg-summit-orange/10 rounded-2xl flex items-center justify-center group-hover:bg-summit-orange transition-all duration-500">
+                        <svg class="w-8 h-8 text-summit-orange group-hover:text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                    </div>
+                </div>
+                <h4 class="font-heading text-3xl uppercase italic mb-4">Express Pickup</h4>
+                <p class="text-gray-500 text-xs leading-relaxed uppercase tracking-widest">
+                    Sistem booking via WhatsApp terintegrasi. Datang ke basecamp, tunjukkan bukti booking, ambil alat dalam 5 menit. Tanpa ribet.
+                </p>
+            </div>
+
+        </div>
+
+        <div class="mt-32 p-12 bg-white/[0.02] border border-white/5 rounded-[3rem] flex flex-col md:flex-row items-center gap-12 group hover:bg-white/[0.04] transition-all">
+            <div class="shrink-0">
+                <img src="https://images.unsplash.com/photo-1533107862482-0e6974b06ec4?q=80&w=200&h=200&fit=crop" class="w-24 h-24 rounded-full grayscale group-hover:grayscale-0 transition-all duration-500 border-2 border-summit-orange/30 p-1">
+            </div>
+            <div>
+                <p class="font-heading text-3xl md:text-4xl italic text-white leading-tight mb-4">
+                    "Alat di Seeker Hub selalu dalam kondisi 'Summit Ready'. Gue nggak perlu mikir dua kali buat sewa tenda di sini setiap mau muncak."
+                </p>
+                <p class="text-summit-orange text-[10px] font-black uppercase tracking-[0.4em]">Arya — Ekspedisi Rinjani 2025</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+    <footer class="py-20 px-6 border-t border-white/5 text-center bg-black">
+        <div class="mb-8 font-heading text-4xl italic text-white/20 tracking-widest">STAY BRAVE • EXPLORE MORE</div>
+        <p class="text-gray-600 text-[10px] font-black uppercase tracking-[0.5em]">SummitSeeker Gear Hub Indonesia • 2026</p>
+    </footer>
+
+</body>
+</html>
